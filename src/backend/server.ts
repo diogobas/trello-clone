@@ -46,3 +46,9 @@ export async function startServer(): Promise<void> {
     process.exit(1);
   }
 }
+
+// Start server when this file is executed directly
+startServer().catch((error) => {
+  console.error('Fatal error starting server:', error);
+  process.exit(1);
+});

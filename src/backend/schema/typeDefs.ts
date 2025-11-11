@@ -2,98 +2,42 @@ import { gql } from 'graphql-tag';
 
 export const typeDefs = gql`
   type Query {
-    board(id: String!): Board
-    columns(boardId: String!): [Column!]!
-    columnTasks(columnId: String!, first: Int, after: String): TaskConnection!
-    task(id: String!): Task
+    # Get a board with all columns and tasks
+    board(id: ID!): Board
+
+    # Get columns for a board
+    columns(boardId: ID!): [Column!]!
+
+    # Get tasks in a column with pagination
+    columnTasks(columnId: ID!, first: Int, after: String): TaskConnection!
+
+    # Get a single task
+    task(id: ID!): Task
+
+    # Get current user
     me: User
+
+    # Health check
     health: String!
   }
 
   type Mutation {
+    # Create a new task
     createTask(input: CreateTaskInput!): CreateTaskPayload!
+
+    # Update an existing task
     updateTask(input: UpdateTaskInput!): UpdateTaskPayload!
-    deleteTask(id: String!): DeleteTaskPayload!
+
+    # Delete a task
+    deleteTask(id: ID!): DeleteTaskPayload!
+
+    # Move a task to a different column
     moveTask(input: MoveTaskInput!): MoveTaskPayload!
+
+    # Reorder a task within its column
     reorderTask(input: ReorderTaskInput!): ReorderTaskPayload!
   }
 
-  type Board {
-    id: String!
-    name: String!
-    description: String
-    createdBy: String!
-    createdAt: String!
-    updatedAt: String!
-    columns: [Column!]!
-  }
-
-  type Column {
-    id: String!
-    boardId: String!
-    name: ColumnName!
-    position: Int!
-    createdAt: String!
-    updatedAt: String!
-    tasks: [Task!]!
-  }
-
-  type Task {
-    id: String!
-    columnId: String!
-    title: String!
-    description: String
-    position: Float!
-    createdAt: String!
-    updatedAt: String!
-  }
-
-  type TaskConnection {
-    edges: [TaskEdge!]!
-    pageInfo: PageInfo!
-  }
-
-  type TaskEdge {
-    node: Task!
-    cursor: String!
-  }
-
-  type PageInfo {
-    hasNextPage: Boolean!
-    hasPreviousPage: Boolean!
-    startCursor: String
-    endCursor: String
-  }
-
-  type User {
-    id: String!
-    username: String!
-    role: UserRole!
-    createdAt: String!
-    updatedAt: String!
-  }
-
-  enum ColumnName {
-    TODO
-    IN_PROGRESS
-    DONE
-  }
-
-  enum UserRole {
-    ADMIN
-    USER
-    VIEWER
-  }
-
-  enum ErrorCode {
-    VALIDATION_ERROR
-    NOT_FOUND
-    CONFLICT
-    INTERNAL_ERROR
-    UNAUTHORIZED
-  }
-
-  # Types
   type User {
     id: ID!
     username: String!
@@ -155,43 +99,24 @@ export const typeDefs = gql`
     field: String
   }
 
-  # Queries
-  type Query {
-    # Get a board with all columns and tasks
-    board(id: ID!): Board
-
-    # Get columns for a board
-    columns(boardId: ID!): [Column!]!
-
-    # Get tasks in a column with pagination
-    columnTasks(columnId: ID!, first: Int, after: String): TaskConnection!
-
-    # Get a single task
-    task(id: ID!): Task
-
-    # Get current user
-    me: User
-
-    # Health check
-    health: String!
+  enum ColumnName {
+    TODO
+    IN_PROGRESS
+    DONE
   }
 
-  # Mutations
-  type Mutation {
-    # Create a new task
-    createTask(input: CreateTaskInput!): CreateTaskPayload!
+  enum UserRole {
+    ADMIN
+    USER
+    VIEWER
+  }
 
-    # Update an existing task
-    updateTask(input: UpdateTaskInput!): UpdateTaskPayload!
-
-    # Delete a task
-    deleteTask(id: ID!): DeleteTaskPayload!
-
-    # Move a task to a different column
-    moveTask(input: MoveTaskInput!): MoveTaskPayload!
-
-    # Reorder a task within its column
-    reorderTask(input: ReorderTaskInput!): ReorderTaskPayload!
+  enum ErrorCode {
+    VALIDATION_ERROR
+    NOT_FOUND
+    CONFLICT
+    INTERNAL_ERROR
+    UNAUTHORIZED
   }
 
   # Input types
