@@ -45,13 +45,13 @@ Phase 2: Foundational ◄──┘
 
 **Purpose**: Project initialization and basic structure for full-stack application
 
-- [ ] T001 Create project structure per implementation plan (src/frontend, src/backend, tests/)
-- [ ] T002 Initialize npm project with package.json: React 18, Node.js, Apollo, MUI, Jest, TypeScript
-- [ ] T003 [P] Configure TypeScript: tsconfig.json, type checking
-- [ ] T004 [P] Configure ESLint and Prettier for code quality
-- [ ] T005 [P] Create .env.example with environment variables (BACKEND_PORT, DATABASE_URL, REACT_APP_API_URL)
-- [ ] T006 [P] Create .gitignore and initialize git workflows
-- [ ] T007 [P] Setup Jest configuration for unit and integration tests in jest.config.js
+- [x] T001 Create project structure per implementation plan (src/frontend, src/backend, tests/)
+- [x] T002 Initialize npm project with package.json: React 18, Node.js, Apollo, MUI, Jest, TypeScript
+- [x] T003 [P] Configure TypeScript: tsconfig.json, type checking
+- [x] T004 [P] Configure ESLint and Prettier for code quality
+- [x] T005 [P] Create .env.example with environment variables (BACKEND_PORT, DATABASE_URL, REACT_APP_API_URL)
+- [x] T006 [P] Create .gitignore and initialize git workflows
+- [x] T007 [P] Setup Jest configuration for unit and integration tests in jest.config.js
 
 ---
 
@@ -63,23 +63,23 @@ Phase 2: Foundational ◄──┘
 
 ### Database & Backend Infrastructure
 
-- [ ] T008 Create SQLite database setup script in src/backend/database/db.ts (connection pool, file-based storage)
-- [ ] T009 Create database migrations in src/backend/database/migrations/001_initial_schema.sql (boards, columns, tasks, users tables)
-- [ ] T010 [P] Create seed script in src/backend/database/seeds/001_seed_initial_data.ts (default board, 3 columns, sample tasks)
-- [ ] T011 [P] Create database initialization command: npm run db:init (creates tables + seeds data)
-- [ ] T012 [P] Create data model interfaces in src/backend/models/ (Board.ts, Column.ts, Task.ts, User.ts with TypeScript types)
+- [x] T008 Create SQLite database setup script in src/backend/database/db.ts (connection pool, file-based storage)
+- [x] T009 Create database migrations in src/backend/database/migrations/001_initial_schema.sql (boards, columns, tasks, users tables)
+- [x] T010 [P] Create seed script in src/backend/database/seeds/001_seed_initial_data.ts (default board, 3 columns, sample tasks)
+- [x] T011 [P] Create database initialization command: npm run db:init (creates tables + seeds data)
+- [x] T012 [P] Create data model interfaces in src/backend/models/ (Board.ts, Column.ts, Task.ts, User.ts with TypeScript types)
 
 ### Apollo Server Setup
 
-- [ ] T013 Create GraphQL type definitions in src/backend/schema/typeDefs.graphql (all queries, mutations, types from contracts/schema.graphql)
-- [ ] T014 Setup Apollo Server in src/backend/server.ts (middleware, error handling, context)
-- [ ] T015 [P] Create resolver index in src/backend/resolvers/index.ts (resolver map export)
-- [ ] T016 [P] Setup error handling middleware in src/backend/middleware/errorHandler.ts (ValidationError, NotFoundError, InternalError)
+- [x] T013 Create GraphQL type definitions in src/backend/schema/typeDefs.graphql (all queries, mutations, types from contracts/schema.graphql)
+- [x] T014 Setup Apollo Server in src/backend/server.ts (middleware, error handling, context)
+- [x] T015 [P] Create resolver index in src/backend/resolvers/index.ts (resolver map export)
+- [x] T016 [P] Setup error handling middleware in src/backend/middleware/errorHandler.ts (ValidationError, NotFoundError, InternalError)
 
 ### Frontend & Apollo Client Setup
 
-- [ ] T017 Create Apollo Client setup in src/frontend/services/apolloClient.ts (connection to localhost:4000, cache config, link setup)
-- [ ] T018 [P] Create MUI theme configuration in src/frontend/theme.ts (colors, typography, breakpoints, spacing)
+- [x] T017 Create Apollo Client setup in src/frontend/services/apolloClient.ts (connection to localhost:4000, cache config, link setup)
+- [x] T018 [P] Create MUI theme configuration in src/frontend/theme.ts (colors, typography, breakpoints, spacing)
 - [ ] T019 [P] Create base layout structure in src/frontend/App.tsx (React Router setup, theme provider, error boundary)
 - [ ] T020 Create React entry point in src/frontend/index.tsx (ReactDOM.createRoot, StrictMode)
 - [ ] T021 [P] Create empty page structure in src/frontend/pages/KanbanPage.tsx (placeholder for board)
