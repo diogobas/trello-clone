@@ -80,15 +80,15 @@ Phase 2: Foundational ◄──┘
 
 - [x] T017 Create Apollo Client setup in src/frontend/services/apolloClient.ts (connection to localhost:4000, cache config, link setup)
 - [x] T018 [P] Create MUI theme configuration in src/frontend/theme.ts (colors, typography, breakpoints, spacing)
-- [ ] T019 [P] Create base layout structure in src/frontend/App.tsx (React Router setup, theme provider, error boundary)
-- [ ] T020 Create React entry point in src/frontend/index.tsx (ReactDOM.createRoot, StrictMode)
-- [ ] T021 [P] Create empty page structure in src/frontend/pages/KanbanPage.tsx (placeholder for board)
+- [x] T019 [P] Create base layout structure in src/frontend/App.tsx (React Router setup, theme provider, error boundary)
+- [x] T020 Create React entry point in src/frontend/index.tsx (ReactDOM.createRoot, StrictMode)
+- [x] T021 [P] Create empty page structure in src/frontend/pages/KanbanPage.tsx (placeholder for board)
 
 ### Build & Development Scripts
 
-- [ ] T022 [P] Create npm scripts in package.json: dev, dev:backend, dev:frontend, test, lint, format, type-check, db:init, graphql:codegen
-- [ ] T023 [P] Configure concurrently and nodemon for parallel dev servers
-- [ ] T024 Create .env file from .env.example with local development values
+- [x] T022 [P] Create npm scripts in package.json: dev, dev:backend, dev:frontend, test, lint, format, type-check, db:init, graphql:codegen
+- [x] T023 [P] Configure concurrently and nodemon for parallel dev servers
+- [x] T024 Create .env file from .env.example with local development values
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
