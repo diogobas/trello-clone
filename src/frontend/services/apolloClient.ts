@@ -28,7 +28,7 @@ const errorLink = onError(({ graphQLErrors, networkError, operation, forward }: 
 
 // HTTP link to Apollo Server
 const httpLink = new HttpLink({
-  uri: process.env.REACT_APP_API_URL || 'http://localhost:4000/graphql',
+  uri: 'http://localhost:4000/graphql',
   credentials: 'include', // Include cookies for future auth
 });
 

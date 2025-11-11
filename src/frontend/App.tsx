@@ -9,6 +9,10 @@ import ErrorBoundary from './components/Common/ErrorBoundary';
 import KanbanPage from './pages/KanbanPage';
 
 function App(): React.ReactElement {
+  React.useEffect(() => {
+    console.log('App component mounted');
+  }, []);
+
   return (
     <ApolloProvider client={apolloClient}>
       <ThemeProvider theme={theme}>

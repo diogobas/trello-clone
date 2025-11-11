@@ -2,6 +2,10 @@ import React from 'react';
 import { Box, Typography, CircularProgress } from '@mui/material';
 
 function KanbanPage(): React.ReactElement {
+  React.useEffect(() => {
+    console.log('KanbanPage component mounted');
+  }, []);
+
   return (
     <Box sx={{ py: 4 }}>
       <Typography variant="h1" gutterBottom>
