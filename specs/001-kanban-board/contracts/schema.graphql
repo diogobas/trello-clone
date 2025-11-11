@@ -1,0 +1,185 @@
+"""
+GraphQL Schema for Kanban Board API
+Feature: 001-kanban-board
+Generated: 2025-11-11
+"""
+
+# ============================================================================
+# ENUMS
+# ============================================================================
+
+"""Column status names (predefined for MVP)"""
+enum ColumnName {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+"""User roles for future authentication"""
+enum UserRole {
+  ADMIN
+  USER
+  VIEWER
+}
+
+# ============================================================================
+# TYPES
+# ============================================================================
+
+"""Board represents a project/workspace container"""
+type Board {
+  id: ID!
+  name: String!
+  columns: [Column!]!
+  createdAt: String!
+}
+
+"""Column represents a project stage"""
+type Column {
+  id: ID!
+  board: Board!
+  name: ColumnName!
+  position: Int!
+  tasks(first: Int, after: String): TaskConnection!
+  taskCount: Int!
+  createdAt: String!
+}
+
+"""Task represents a work item card"""
+type Task {
+  id: ID!
+  column: Column!
+  title: String!
+  description: String
+  position: Float!
+  createdAt: String!
+  updatedAt: String!
+}
+
+"""Cursor-based pagination for tasks"""
+type TaskConnection {
+  edges: [TaskEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+"""Edge in task connection"""
+type TaskEdge {
+  cursor: String!
+  node: Task!
+}
+
+"""Pagination info"""
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+"""User (for future auth layer)"""
+type User {
+  id: ID!
+  name: String!
+  role: UserRole!
+  createdAt: String!
+}
+
+# ============================================================================
+# INPUT TYPES
+# ============================================================================
+
+"""Input for creating a task"""
+input CreateTaskInput {
+  columnId: ID!
+  title: String!
+  description: String
+}
+
+"""Input for updating a task"""
+input UpdateTaskInput {
+  id: ID!
+  title: String
+  description: String
+}
+
+"""Input for moving a task between columns"""
+input MoveTaskInput {
+  taskId: ID!
+  targetColumnId: ID!
+  position: Float!
+}
+
+"""Input for reordering tasks within a column"""
+input ReorderTaskInput {
+  taskId: ID!
+  newPosition: Float!
+}
+
+# ============================================================================
+# QUERIES
+# ============================================================================
+
+type Query {
+  """Fetch default board with all columns and tasks"""
+  board(id: ID!): Board
+
+  """Fetch all tasks in a column with pagination"""
+  columnTasks(
+    columnId: ID!
+    first: Int
+    after: String
+  ): TaskConnection!
+
+  """Fetch a single task"""
+  task(id: ID!): Task
+
+  """Fetch all columns for a board"""
+  columns(boardId: ID!): [Column!]!
+
+  """Fetch current user (future auth)"""
+  me: User
+
+  """Health check"""
+  health: String!
+}
+
+# ============================================================================
+# MUTATIONS
+# ============================================================================
+
+type Mutation {
+  """Create a new task in specified column"""
+  createTask(input: CreateTaskInput!): Task!
+
+  """Update task title/description"""
+  updateTask(input: UpdateTaskInput!): Task!
+
+  """Delete a task"""
+  deleteTask(id: ID!): Boolean!
+
+  """Move task to another column"""
+  moveTask(input: MoveTaskInput!): Task!
+
+  """Reorder task within same column"""
+  reorderTask(input: ReorderTaskInput!): Task!
+}
+
+# ============================================================================
+# SUBSCRIPTIONS (Future)
+# ============================================================================
+
+type Subscription {
+  """Real-time task updates (future feature)"""
+  taskUpdated(boardId: ID!): Task!
+}
+
+# ============================================================================
+# ROOT SCHEMA
+# ============================================================================
+
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
