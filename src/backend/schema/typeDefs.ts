@@ -1,7 +1,78 @@
-import { gql } from 'apollo-server-express'
+import { gql } from 'graphql-tag'
 
 export const typeDefs = gql`
-  # Enums
+  type Query {
+    board(id: String!): Board
+    columns(boardId: String!): [Column!]!
+    columnTasks(columnId: String!, first: Int, after: String): TaskConnection!
+    task(id: String!): Task
+    me: User
+    health: String!
+  }
+
+  type Mutation {
+    createTask(input: CreateTaskInput!): CreateTaskPayload!
+    updateTask(input: UpdateTaskInput!): UpdateTaskPayload!
+    deleteTask(id: String!): DeleteTaskPayload!
+    moveTask(input: MoveTaskInput!): MoveTaskPayload!
+    reorderTask(input: ReorderTaskInput!): ReorderTaskPayload!
+  }
+
+  type Board {
+    id: String!
+    name: String!
+    description: String
+    createdBy: String!
+    createdAt: String!
+    updatedAt: String!
+    columns: [Column!]!
+  }
+
+  type Column {
+    id: String!
+    boardId: String!
+    name: ColumnName!
+    position: Int!
+    createdAt: String!
+    updatedAt: String!
+    tasks: [Task!]!
+  }
+
+  type Task {
+    id: String!
+    columnId: String!
+    title: String!
+    description: String
+    position: Float!
+    createdAt: String!
+    updatedAt: String!
+  }
+
+  type TaskConnection {
+    edges: [TaskEdge!]!
+    pageInfo: PageInfo!
+  }
+
+  type TaskEdge {
+    node: Task!
+    cursor: String!
+  }
+
+  type PageInfo {
+    hasNextPage: Boolean!
+    hasPreviousPage: Boolean!
+    startCursor: String
+    endCursor: String
+  }
+
+  type User {
+    id: String!
+    username: String!
+    role: UserRole!
+    createdAt: String!
+    updatedAt: String!
+  }
+
   enum ColumnName {
     TODO
     IN_PROGRESS
