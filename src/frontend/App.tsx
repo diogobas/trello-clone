@@ -1,49 +1,32 @@
-import React from 'react'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { ApolloProvider } from '@apollo/client'
-import { Container, Box } from '@mui/material'
-import { apolloClient } from './services/apolloClient'
-import { theme } from './theme/index'
-import ErrorBoundary from './components/Common/ErrorBoundary'
-import KanbanPage from './pages/KanbanPage'
-
-const ThemeProvider = (props: any) => {
-  const { theme: themeObj, children } = props
-  const MUIThemeProvider = require('@mui/material/styles').ThemeProvider
-  return React.createElement(MUIThemeProvider, { theme: themeObj }, children)
-}
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { ApolloProvider } from '@apollo/client';
+import { Container, Box } from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
+import { apolloClient } from './services/apolloClient';
+import { theme } from './theme/index';
+import ErrorBoundary from './components/Common/ErrorBoundary';
+import KanbanPage from './pages/KanbanPage';
 
 function App(): React.ReactElement {
-  return React.createElement(
-    ApolloProvider,
-    { client: apolloClient },
-    React.createElement(
-      ThemeProvider,
-      { theme },
-      React.createElement(
-        ErrorBoundary,
-        null,
-        React.createElement(
-          Router,
-          null,
-          React.createElement(
-            Container,
-            { maxWidth: 'lg' },
-            React.createElement(
-              Box,
-              { sx: { py: 4 } },
-              React.createElement(
-                Routes,
-                null,
-                React.createElement(Route, { path: '/', element: React.createElement(KanbanPage) }),
-                React.createElement(Route, { path: '*', element: React.createElement(Navigate, { to: '/' }) })
-              )
-            )
-          )
-        )
-      )
-    )
-  )
+  return (
+    <ApolloProvider client={apolloClient}>
+      <ThemeProvider theme={theme}>
+        <ErrorBoundary>
+          <Router>
+            <Container maxWidth="lg">
+              <Box sx={{ py: 4 }}>
+                <Routes>
+                  <Route path="/" element={<KanbanPage />} />
+                  <Route path="*" element={<Navigate to="/" />} />
+                </Routes>
+              </Box>
+            </Container>
+          </Router>
+        </ErrorBoundary>
+      </ThemeProvider>
+    </ApolloProvider>
+  );
 }
 
-export default App
+export default App;

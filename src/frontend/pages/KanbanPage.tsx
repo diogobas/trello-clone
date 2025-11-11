@@ -1,22 +1,20 @@
-import React from 'react'
-import { Box, Typography, CircularProgress, Alert } from '@mui/material'
+import React from 'react';
+import { Box, Typography, CircularProgress } from '@mui/material';
 
 function KanbanPage(): React.ReactElement {
-  return React.createElement(
-    Box,
-    { sx: { py: 4 } },
-    React.createElement(Typography, { variant: 'h1', gutterBottom: true }, 'Kanban Board'),
-    React.createElement(
-      Box,
-      { sx: { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' } },
-      React.createElement(
-        React.Fragment,
-        null,
-        React.createElement(CircularProgress, null),
-        React.createElement(Typography, { sx: { ml: 2 } }, 'Loading board...')
-      )
-    )
-  )
+  return (
+    <Box sx={{ py: 4 }}>
+      <Typography variant="h1" gutterBottom>
+        Kanban Board
+      </Typography>
+      <Box
+        sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}
+      >
+        <CircularProgress />
+        <Typography sx={{ ml: 2 }}>Loading board...</Typography>
+      </Box>
+    </Box>
+  );
 }
 
-export default KanbanPage
+export default KanbanPage;

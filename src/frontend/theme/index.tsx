@@ -1,6 +1,6 @@
-import { createTheme, ThemeProvider } from '@mui/material/styles'
-import { CssBaseline } from '@mui/material'
-import React from 'react'
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { CssBaseline } from '@mui/material';
+import React from 'react';
 
 export const theme = createTheme({
   palette: {
@@ -115,13 +115,13 @@ export const theme = createTheme({
       },
     },
   },
-})
+});
 
-export function ThemeWrapper({ children }: { children: React.ReactNode }): React.ReactElement {
-  return React.createElement(
-    ThemeProvider,
-    { theme },
-    React.createElement(CssBaseline, {}),
-    children
-  )
+export function ThemeWrapper({ children }: { children: React.ReactNode }): JSX.Element {
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      {children}
+    </ThemeProvider>
+  );
 }
