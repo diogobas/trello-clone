@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ApolloProvider } from '@apollo/client';
-import { Container, Box } from '@mui/material';
+import { Container, Box, CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { apolloClient } from './services/apolloClient';
 import { theme } from './theme/index';
@@ -16,6 +16,7 @@ function App(): React.ReactElement {
   return (
     <ApolloProvider client={apolloClient}>
       <ThemeProvider theme={theme}>
+        <CssBaseline />
         <ErrorBoundary>
           <Router>
             <Container maxWidth="lg">
